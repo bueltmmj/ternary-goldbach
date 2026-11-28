@@ -6,7 +6,7 @@ of earlier runs are in [`comparator/README.md`](comparator/README.md).
 
 The machine needs about 30 GB of free disk and at least 16 GB of memory (32 GB is safer). More
 cores shorten the build, not the kernel replay, which is single-threaded. Expect the whole run to
-take a day or more, so use a machine that will stay up.
+take days (98 h 27 min in Steve Hubbard's run, on an i7-9750H), so use a machine that will stay up.
 
 ## 1. Prerequisites
 
@@ -53,8 +53,9 @@ cd ternary-goldbach
 git checkout d5bfbaf
 ```
 
-`d5bfbaf` is the last commit that changed Lean code when this file was written. To check the
-latest `main` instead, leave out the `git checkout`. The log records the commit either way.
+Commits after `d5bfbaf` change only documentation and docstrings, so `d5bfbaf` has the same proof
+as the latest `main`. To check the latest `main` instead, leave out the `git checkout`. The log
+records the commit either way.
 
 ## 4. Start the run inside `tmux`
 
@@ -91,8 +92,8 @@ tail -n 20 ~/ternary-goldbach/comparator/logs/run-*.log
 * The build takes a few hours on 4 cores, less with more.
 * The log is then silent for about 80 minutes after `Building Solution`, while `Solution` is
   exported.
-* After `Running Lean default kernel on solution` it is silent again for most of a day or more.
-  This is the kernel replay.
+* After `Running Lean default kernel on solution` it is silent again for days (about 94 hours on
+  an i7-9750H). This is the kernel replay.
 * Success: the log ends with `Your solution is okay!` and `VERDICT: accepted (exit code 0)`.
 * Exit code 1 means a rejection or a failed build inside the sandbox. Exit code 2 means it could
   not start. The log says why.

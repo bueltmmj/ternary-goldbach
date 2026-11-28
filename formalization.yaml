@@ -138,11 +138,13 @@ review:
     ec35ed4; `#print axioms` gives only propext, Classical.choice and Quot.sound for both main
     theorems. The hypothesis statements
     were checked against their sources (HYPOTHESES.md). `Challenge.lean` restates the main theorems with Mathlib-only definitions for
-    leanprover/comparator. The proof on main has not been through Comparator yet. The same two
-    statements passed Comparator with RSBounds' assembly of the proof (built on this repository
-    at 192ca57), as Helfgott reported on 2026-11-16; an earlier run, on 2026-11-06 at commit
-    83ac1e1 when the main theorems took four hypotheses, accepted both theorems
-    (comparator/README.md).
+    leanprover/comparator. Comparator accepted both main theorems at commit 2301f04, permitting
+    only propext, Classical.choice and Quot.sound, in an independent run by Steve Hubbard
+    (reported on the Lean Zulip on 2026-11-21; 98 h 27 min). Challenge.lean and
+    comparator/config.json are unchanged since; the proof has changed, and no run of a later
+    commit has been recorded. The same two statements also passed Comparator with RSBounds'
+    assembly of the proof (built on this repository at 192ca57), as Helfgott reported on
+    2026-11-16 (comparator/README.md).
 
 alignment:
   namespace: "TernaryGoldbach"

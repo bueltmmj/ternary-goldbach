@@ -9,8 +9,8 @@ Inside the development, the two numerical hypotheses of `Statement.lean` are `Fa
 passed as a `Fact` inside the development, is proved from `PlattGRH`
 (`Prelim.ramareMoebius_of_plattGRH`). These are the two theorems that `comparator/config.json`
 names for leanprover/comparator to check against `Challenge.lean`, permitting only Lean's standard
-axioms (`propext`, `Classical.choice`, `Quot.sound`). The current statements have not been through
-Comparator (see `README.md`).
+axioms (`propext`, `Classical.choice`, `Quot.sound`). `comparator/README.md` records the
+Comparator runs.
 -/
 
 namespace TernaryGoldbach

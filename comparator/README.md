@@ -21,8 +21,8 @@ they say what the cited papers prove (see `HYPOTHESES.md`).
 
 ## Running it on another machine
 
-The check takes about a day (RSBounds' run of the same statements took 22 h 56 min), almost all of
-it in a single-threaded kernel replay, so run it on a machine that will stay up.
+The check takes days, almost all of it in a single-threaded kernel replay (Steve Hubbard's run took
+98 h 27 min on an i7-9750H; see "Status"), so run it on a machine that will stay up.
 `comparator/run.sh` does everything below the setup and keeps a timestamped log in
 `comparator/logs/`.
 
@@ -75,7 +75,7 @@ The script:
 The log is quiet for long stretches. In a test run here (4 cores, 15 GB, with everything already
 built), steps 1–4 took 20 seconds; after `Building Solution` the export of `Solution` ran for about
 80 minutes with no output (one process at full CPU) before `Running Lean default kernel on solution`
-started the replay, which is the part that takes about a day.
+started the replay, which is the part that takes days.
 
 **Success** looks like this at the end of the log:
 
@@ -110,14 +110,19 @@ systemd-run --property=RestrictAddressFamilies=~AF_UNIX --user --pty -E PATH="$P
 
 ## Status
 
-**The proof on `main` has not been through Comparator yet.** `Challenge.lean` and `config.json`
-state the two-hypothesis theorems (`PlattGRH`, `BinaryGoldbachInput`), and no completed run of
-`Solution` has been recorded for them. An attempt on 2026-11-14, at commit `8f8d4c2`, in a
-container with 4 cores and 15 GB of memory, got through building and exporting `Challenge` and
-`Solution`. Its kernel replay of `Solution` then ran for 11.5 hours (single-threaded, about 3.7 GB)
-without finishing, and the container restarted before it gave a verdict.
+Comparator has accepted both main theorems at commit `2301f04`, in an independent run by Steve
+Hubbard, who reported it on
+[Zulip](https://leanprover.zulipchat.com/#narrow/channel/583336-Autoformalization/topic/Formalization.20of.20Ternary.20Goldbach/near/642520933)
+(2026-11-21): "Lean default kernel accepts the solution", exit code 0, for both theorems, with only
+`propext`, `Quot.sound` and `Classical.choice`. The run took 98 h 27 min, about 94 h of it in the
+single-threaded kernel replay of `Solution` (an i7-9750H under WSL, at `nice 19`, peaking at about
+4 GB).
 
-The same two statements have passed Comparator with another proof. Helfgott reported on Zulip
+`Challenge.lean` and `config.json` are the same on `main` as at `2301f04`: they state the
+two-hypothesis theorems (`PlattGRH`, `BinaryGoldbachInput`). The proof has changed since then, and
+no Comparator run of a later commit has been recorded.
+
+The same two statements have also passed Comparator with another proof. Helfgott reported on Zulip
 (2026-11-16) that RSBounds' [Comparator configuration](https://github.com/Garald1/RSBounds/blob/82d7a55f02e52cd071cd8ed800cc889a23ad3e61/comparator-ternary-goldbach.json),
 which checks `RSBounds.Moebius003.UpstreamMain` against RSBounds'
 [challenge file](https://github.com/Garald1/RSBounds/blob/82d7a55f02e52cd071cd8ed800cc889a23ad3e61/comparator/TernaryGoldbachChallenge.lean), passed in 22 h 56 min. That challenge file has the same definitions and the same two theorem
@@ -125,7 +130,7 @@ statements as `Challenge.lean` (as `ternary_goldbach_of_two_hypotheses` and
 `ternary_goldbach_large_of_plattGRH`), plus `ramareMoebius_of_plattGRH`. Its proof is RSBounds'
 assembly, built on this repository at `192ca57`.
 
-The only recorded run is of an earlier version. On 2026-11-06, at commit `83ac1e1`, the main
+An earlier version passed as well. On 2026-11-06, at commit `83ac1e1`, the main
 theorems took four hypotheses (`RHUpTo`, `PlattGRH`, `BinaryGoldbachInput`, `RamareMoebius`), and
 `lake comparator --config comparator/config.json` accepted both theorems:
 
@@ -145,6 +150,6 @@ Notes for running it in a container:
 * On a kernel that supports only an older Landlock ABI, `landrun` needs `--best-effort`, which is a
   weaker sandbox. `Solution.lean` is the project's own code, so this matters less than it would for
   untrusted input; the kernel check is unaffected.
-* Expect the kernel replay of `Solution` to take about a day (see above; RSBounds' run of the same
-  statements took 22 h 56 min): it re-checks RSBounds' certificates and the prime ladder. Use a
-  machine that will not be interrupted.
+* Expect the kernel replay of `Solution` to take days (about 94 h in Steve Hubbard's run, above):
+  it re-checks RSBounds' certificates and the prime ladder. Use a machine that will not be
+  interrupted.

@@ -8,8 +8,9 @@ follows H. A. Helfgott, *The ternary Goldbach problem*, arXiv:1501.05438v2 [H].
 ## Status
 
 The proof is complete: there is no `sorry`, and the main theorems use only Lean's standard three
-axioms. They take 2 published numerical results as explicit hypotheses, stated in
-`TernaryGoldbach/Statement.lean`:
+axioms. Comparator, in an independent run by Steve Hubbard, has accepted both main theorems at
+commit `2301f04` (see "Checking it" below). The theorems take 2 published numerical results as
+explicit hypotheses, stated in `TernaryGoldbach/Statement.lean`:
 
 * `PlattGRH`: Platt's GRH verification (at `q = 1`, RH up to `10⁸`);
 * `BinaryGoldbachInput`: binary Goldbach up to `4·10¹⁸`.
@@ -114,17 +115,19 @@ echo 'import TernaryGoldbach
 
 The theorems can also be checked with [Comparator](https://github.com/leanprover/comparator)
 against `Challenge.lean`, which states them with Mathlib-only definitions (see
-[`comparator/README.md`](comparator/README.md)). **The proof on `main` has not been through
-Comparator yet.** An attempt on a 4-core machine ran its kernel replay for 11.5 hours without
-finishing, so it needs a long uninterrupted run.
+[`comparator/README.md`](comparator/README.md)). Comparator has accepted both theorems at commit
+`2301f04`, with only `propext`, `Classical.choice` and `Quot.sound`, in an independent run by
+Steve Hubbard, who reported it on
+[Zulip](https://leanprover.zulipchat.com/#narrow/channel/583336-Autoformalization/topic/Formalization.20of.20Ternary.20Goldbach/near/642520933)
+(2026-11-21). The run took 98 h 27 min, about 94 h of it in the single-threaded kernel replay.
+`Challenge.lean` and `comparator/config.json` are the same on `main` as at `2301f04`. The proof
+has changed since then, and no Comparator run of a later commit has been recorded.
 
-The same two statements have passed Comparator with another proof. Helfgott reported on Zulip
+The same two statements have also passed Comparator with another proof. Helfgott reported on Zulip
 (2026-11-16) that Comparator accepted RSBounds' assembly of them, `RSBounds.Moebius003.UpstreamMain`, in 22 h 56 min. RSBounds'
 [challenge file](https://github.com/Garald1/RSBounds/blob/82d7a55f02e52cd071cd8ed800cc889a23ad3e61/comparator/TernaryGoldbachChallenge.lean) has the same definitions and the same two theorem
 statements as `Challenge.lean`, under other names. That proof is RSBounds' route, built on this
-repository at `192ca57`, not the proof on `main`. The earliest recorded run is from 2026-11-06, at
-commit `83ac1e1`, when the main theorems took four hypotheses (`RHUpTo`, `PlattGRH`,
-`BinaryGoldbachInput`, `RamareMoebius`); Comparator accepted both theorems then.
+repository at `192ca57`, not the proof on `main`.
 
 CI (`.github/workflows/ci.yml`) does not run the full build, which takes many hours. On every push
 and pull request it runs `scripts/ci_checks.py` (no Lean needed): imports resolve against

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Check the main theorems with Comparator (Lake's built-in `lake comparator`) and keep a log.
 # Usage, from anywhere in the repository:   comparator/run.sh
-# See "Running it on another machine" in comparator/README.md. Expect it to take about a day; run it
+# See "Running it on another machine" in comparator/README.md. Expect it to take days; run it
 # inside tmux or screen (or under nohup) so that it survives a closed terminal.
 set -uo pipefail
 cd "$(dirname "$0")/.."
