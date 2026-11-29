@@ -1,0 +1,57 @@
+cff-version: 1.2.0
+message: >-
+  This record covers only the additions on the branch platt-grh-from-grh
+  (Bridge.lean, its Comparator challenge and configuration, logs and report).
+  It does not replace the authorship or attribution of the upstream
+  formalization or of the proofs it depends on, which are listed under
+  references. Cite the tagged release and, where relevant, those works.
+type: software
+title: "Deriving PlattGRH from a Lean proof of GRH in the Lean formalization of ternary Goldbach"
+authors:
+  - family-names: Bueltmann
+    given-names: Michael
+repository-code: "https://github.com/bueltmmj/ternary-goldbach"
+url: "https://github.com/bueltmmj/ternary-goldbach/releases/tag/v1.0-plattgrh-comparator"
+version: "v1.0-plattgrh-comparator"
+date-released: "2026-11-29"
+license: Apache-2.0
+abstract: >-
+  A 21-line Lean derivation of the PlattGRH hypothesis of
+  calr3/ternary-goldbach from the theorem LFunction_eq_zero_re of
+  lsernau/grh-lean, with the two resulting theorems: every odd n >= 10^27 is
+  a sum of three primes with no hypotheses, and every odd n > 5 is a sum of
+  three primes given BinaryGoldbachInput. Lean's Comparator accepted the
+  three theorems on the axioms propext, Quot.sound and Classical.choice.
+  BinaryGoldbachInput is not addressed. The result is conditional on the
+  correctness of the imported GRH proof, which has passed machine checks
+  only. The Lean code, scripts and report were written with Claude, an AI
+  model made by Anthropic, under the author's direction; see
+  bridge/REPORT.md for methods and limits.
+keywords:
+  - Lean
+  - formal mathematics
+  - ternary Goldbach conjecture
+  - generalized Riemann hypothesis
+  - Comparator
+references:
+  - type: software
+    title: "ternary-goldbach: Lean formalization of the ternary Goldbach conjecture, based on Helfgott's 2013 proof and 2015 book drafts"
+    authors:
+      - name: "calr3 and contributors"
+    repository-code: "https://github.com/calr3/ternary-goldbach"
+    commit: "330a61c74684d9da2950697ff068a9965592f3ac"
+    notes: "Base of this branch. Its existing Lean files are unchanged."
+  - type: software
+    title: "RSBounds"
+    authors:
+      - name: "Garald1 and contributors"
+    repository-code: "https://github.com/Garald1/RSBounds"
+    commit: "82d7a55f02e52cd071cd8ed800cc889a23ad3e61"
+    notes: "Dependency of the base project, as pinned upstream."
+  - type: software
+    title: "GRH for Dirichlet L-functions, in Lean 4 (compact edition)"
+    authors:
+      - name: "Anthropic, PBC"
+    repository-code: "https://github.com/lsernau/grh-lean"
+    commit: "72fead102f663d5c7a407964a13dc0cf9d977207"
+    notes: "Source of LFunction_eq_zero_re. Described by its README as a rewriting of Levent Alpöge's Lean proof; copyright as recorded in its NOTICE."
