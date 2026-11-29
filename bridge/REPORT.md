@@ -91,6 +91,42 @@ theorem ternary_goldbach_of_binary (hBG : BinaryGoldbachInput) : Statement :=
   ternary_goldbach_of_hypotheses plattGRH hBG
 ```
 
+## Relation to Zeta23 / RHRC
+
+This work does not use the RHRC framework
+([HMarcusWH/zeta-23-lean](https://github.com/HMarcusWH/zeta-23-lean)).
+
+**Version caveat.** The statements below describe RHRC as read at commit `28922c5`
+(2026-11-29). That repository changes often, and later versions may differ.
+
+`PlattGRH` concerns zeros of Dirichlet L-functions for every primitive character of conductor up
+to `4·10⁵`. At that commit, RHRC's terminal theorem is Mathlib's `RiemannHypothesis`, which covers
+the zeta function only (the conductor-1 case), and its Dirichlet results are proportion theorems
+(at least 2/3 of zeros on the line), which do not exclude zeros off the line. Neither implies
+`PlattGRH`.
+
+Both projects draw on `lsernau/grh-lean` at commit `72fead1`: RHRC ports arithmetic from it
+without importing its RH or GRH theorems, while this branch imports its theorem
+`LFunction_eq_zero_re` directly.
+
+RHRC's proof was not examined for this report.
+
+**In brief**
+
+| | RHRC at `28922c5` | Needed for `PlattGRH` |
+|---|---|---|
+| Zeta function | all zeros on the line (`RiemannHypothesis`) | covered, conductor 1 only |
+| Dirichlet L-functions | at least 2/3 of zeros on the line | all zeros on the line, conductor up to `4·10⁵` |
+
+* **Versions:** RHRC is on Lean v4.33.0-rc2 and a different Mathlib commit, so its results would
+  need porting to Lean v4.35.0 before they could be imported here.
+* **Attribution:** RHRC's notices credit the ported arithmetic to Levent Alpöge with Claude and
+  Anthropic.
+* **What would change this:** an RHRC theorem that every zero of `L(s, χ)` with `0 < Re s < 1`
+  has `Re s = 1/2`, for all primitive characters of conductor up to `4·10⁵`, on the three standard
+  axioms. `Bridge.lean` could then use it in place of `LFunction_eq_zero_re`, after a fresh build
+  and Comparator run.
+
 ## 3. Modifications made
 
 No existing Lean file of the upstream project, of RSBounds or of the GRH proof was changed.
