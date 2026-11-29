@@ -8,6 +8,9 @@ existing Lean files.
 It is based on commit `330a61c` of
 [calr3/ternary-goldbach](https://github.com/calr3/ternary-goldbach).
 
+The full technical report, with raw logs, scripts and reproduction steps, is in
+[`bridge/REPORT.md`](bridge/REPORT.md).
+
 ## What it proves
 
 `Bridge.lean` (21 lines) proves three theorems:
