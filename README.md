@@ -1,3 +1,20 @@
+> **About this fork.** This is a fork of
+> [calr3/ternary-goldbach](https://github.com/calr3/ternary-goldbach). Everything below this
+> note is the original project's README, unchanged.
+>
+> **Goal.** The original proves Helfgott's theorem subject to two numerical hypotheses,
+> `PlattGRH` and `BinaryGoldbachInput`. This fork removes the first.
+>
+> **What was done.** [`Bridge.lean`](Bridge.lean) (21 lines) derives `PlattGRH` from the Lean
+> proof of GRH in [lsernau/grh-lean](https://github.com/lsernau/grh-lean). Lean's Comparator
+> accepted the resulting theorems on the three standard axioms. No existing Lean file was
+> changed. `BinaryGoldbachInput` is still assumed, and the result depends on that GRH proof being
+> correct.
+>
+> **Read more.** [Overview](BRIDGE.md) · [Technical report](bridge/REPORT.md) ·
+> [How to cite](CITATION.cff) ·
+> [Release v1.0, with logs and evidence](https://github.com/bueltmmj/ternary-goldbach/releases/tag/v1.0-plattgrh-comparator)
+
 # Ternary Goldbach in Lean 4
 
 A formalization of Helfgott's proof of the ternary Goldbach conjecture in Lean 4 and Mathlib. The
