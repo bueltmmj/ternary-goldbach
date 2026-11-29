@@ -1,0 +1,7 @@
+{
+  "challenge_module": "BridgeChallenge",
+  "solution_module": "BridgeSolution",
+  "theorem_names": ["plattGRH", "ternary_goldbach_large", "ternary_goldbach_of_binary"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": false
+}
