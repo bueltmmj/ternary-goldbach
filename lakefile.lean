@@ -27,3 +27,15 @@ lean_lib LadderHints where
 lean_lib Challenge
 
 lean_lib Solution
+
+-- The compact GRH proof (lsernau/grh-lean at 72fead1), the derivation of
+-- `PlattGRH` from it (`Bridge.lean`), and a Comparator challenge/solution pair for the resulting
+-- theorems.
+require GRH from git "https://github.com/lsernau/grh-lean" @
+  "72fead102f663d5c7a407964a13dc0cf9d977207" / "grh-compact"
+
+lean_lib Bridge
+
+lean_lib BridgeChallenge
+
+lean_lib BridgeSolution
